@@ -6,6 +6,8 @@ Our test client is **Project Atlas**, a co-op survival/crafting game planned for
 
 [Open GameAudit](https://dinof15.github.io/4AI3Group4SteamVisibilityOptimized/)
 
+[Read the project conversation](CHAT.md)
+
 GPT conversation link: [add shared conversation link here]
 
 ## Try the assessment
