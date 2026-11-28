@@ -8,6 +8,10 @@ Our test client is **Project Atlas**, a co-op survival/crafting game planned for
 
 GPT conversation link: [add shared conversation link here]
 
+## Try the assessment
+
+Load Project Atlas or clear the form to enter your own game. Describe what players do, select genres and features, and enter a planned US dollar price. Open **More Steam categories** for additional choices. Submit the form to explore **Overview**, **Comparable games**, **Pricing**, **Reception**, and **Recommendations**. In Pricing, try another price against the same matches. Use **Edit project** to change the concept and generate new results. The original [project instructions](group4optimize_prompt.md) are included.
+
 ## Launch pricing
 
 The form accepts gameplay, genres, features and a proposed USD price. The report shows the catalog benchmark, a concept-specific ridge estimate, five comparable games and their observed list-price range. Developers can try another price in the report. These are August 2025 storefront observations. Actual day-one prices and demand at alternative prices are unknown.
@@ -23,6 +27,14 @@ Run `python src/train_launch.py` from the root or open [the launch notebook](not
 We matched Steam AppID 953490 to the standard PC edition of CARRION by title, developer (Phobia Game Studio) and release date (July 23, 2020). GOG lists single-player and horror metadata. This one-title identity check demonstrates a cross-store join. It supplies no measured model improvement or verified historical launch price. [GOG product record](https://www.gog.com/en/game/carrion)
 
 ## Data
+
+### Future dataset expansion
+
+1. **Build a Steam launch-price test set.** Collect the original US launch price, launch date, and edition for a group of paid indie games across genres and price bands. Distinguish the regular launch price from an introductory discount. Reserve the newest releases for testing.
+2. **Pilot cross-store data on matched titles.** Use GOG, Epic, Microsoft, or studio records to fill specific gaps. Match the game, edition, region, and currency. Record when each price became available. For a game that launched on GOG *before* Steam, its earlier GOG price could be a useful input. A price first published *after* the Steam launch would give the model information the developer didn’t have.
+3. **Make expansion earn its place.** On the same held-out Steam games, compare the catalog median, a Steam-only model, and a model with cross-store inputs. Measure average dollar error and report how many games had a usable external match. Also check Steam-only titles separately, since those developers will still need an estimate.
+
+### Current snapshot
 
 Primary source: [Steam Dataset 2025](https://github.com/vintagedon/steam-dataset-2025). The current experiment uses its August/September 2025 **5,000-game sample**, not the full catalog. Source URLs and checksums are recorded in `data/raw/source_manifest.json`.
 
