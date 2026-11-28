@@ -1,0 +1,45 @@
+{
+  "notebook": "notebooks\\01_data_exploration.ipynb",
+  "notebook_sha256": "ef167d251a35da5768d3411b42155787e4aab063bc1990bfa73e01a97a9f4ad9",
+  "executed_cell_indices": [
+    2,
+    11,
+    14,
+    15,
+    25,
+    26,
+    27,
+    28,
+    31,
+    36,
+    40,
+    41,
+    42,
+    44,
+    48,
+    49,
+    51,
+    52,
+    55,
+    59,
+    68,
+    75,
+    81,
+    82,
+    83
+  ],
+  "pandas_version": "2.2.3",
+  "combined_rows": 5000,
+  "pricing_clean_rows": 3461,
+  "reliable_reception_rows": 1777,
+  "exports": {
+    "steam_games_combined.csv": {
+      "bytes": 4079043,
+      "sha256": "2d71f66aac8468ae2940fa54cd2b4b927ef5accd6c81959409d08d3995d9aef2"
+    },
+    "steam_games_pricing_clean.csv": {
+      "bytes": 3063494,
+      "sha256": "e665abec84346262b5d423137d70d673d4ffea660f4af1e6226f4c9061fbbd83"
+    }
+  }
+}

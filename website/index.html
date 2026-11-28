@@ -1,0 +1,79 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameAudit | Steam market assessment</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assessment.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="masthead"><strong>GameAudit</strong><span>Steam market assessment</span></header>
+<main>
+  <div id="intake">
+    <div class="intro">
+      <h1>What should your game cost?</h1>
+      <p>Compare your planned launch price with historical Steam list prices for paid games. Start with Project Atlas or enter your own concept.</p>
+    </div>
+    <form id="concept">
+      <div class="section-heading"><h2>Project details</h2><button type="button" class="quiet" id="load" disabled>Load Project Atlas</button></div>
+      <div class="fields">
+        <label>Project name <input id="project" required maxlength="100"></label>
+        <label>Studio <small>optional</small><input id="studio" maxlength="100"></label>
+        <label class="wide">Game description <textarea id="description" required maxlength="3000" placeholder="What do players do, and what makes your game different?"></textarea></label>
+      </div>
+      <fieldset><legend>Genres</legend><div id="genres" class="choices"></div></fieldset>
+      <fieldset><legend>Game features</legend><div id="features" class="choices"></div></fieldset>
+      <details><summary>More Steam categories <span id="extra-count"></span></summary><label>Filter categories <input id="filter" type="search" placeholder="Search by name"></label><div id="categories" class="choices extra"></div><p id="no-categories" hidden>No matching categories.</p></details>
+      <fieldset><legend>Launch details</legend><div class="fields">
+        <label>Planned price (USD)<input id="price" type="number" min="0" max="10000" step=".01" required></label>
+        <label>Platform<select id="platform"><option>PC / Steam</option></select></label>
+        <label>Studio experience<select id="experience"><option>First commercial release</option><option>Previous releases</option></select></label>
+        <label>Release status<select id="release"><option>Pre-release</option><option>Recently released</option></select></label>
+        <label id="timing">Months until launch <small>optional</small><input id="months" type="number" min="0" max="120" step="1"></label>
+      </div></fieldset>
+      <div class="actions"><button class="primary" id="run" disabled>Generate assessment</button><button class="quiet" id="clear" type="button" disabled>Clear form</button></div>
+      <p id="status" role="status">Loading the trained model and Steam catalog…</p>
+    </form>
+  </div>
+  <div id="results" hidden>
+    <div class="section-heading intro"><div><h1 id="report-title" tabindex="-1"></h1><p id="report-meta"></p></div><button id="edit" type="button" class="quiet">Edit project</button></div>
+    <nav aria-label="Assessment sections" id="sections">
+      <button type="button" data-section="overview">Overview</button>
+      <button type="button" data-section="comparables">Comparable games</button>
+      <button type="button" data-section="pricing">Pricing</button>
+      <button type="button" data-section="reception">Reception</button>
+      <button type="button" data-section="recommendations">Recommendations</button>
+    </nav>
+    <section id="overview">
+      <h2>At a glance</h2>
+      <dl class="metrics"><div><dt>Comparable games</dt><dd id="match-count"></dd></div><div><dt>Median base price</dt><dd id="median-price"></dd></div><div><dt>Reception category</dt><dd id="reception-label"></dd></div></dl>
+      <p id=benchmark></p><p id=estimate></p><h3>Your concept</h3><p id="brief"></p><p id="profile" class="muted"></p>
+    </section>
+    <section id="comparables" hidden>
+      <h2>Comparable games</h2><p>Ranked by text similarity using your description, genres, and selected features.</p>
+      <ol id="matches" class="chart"></ol><p id="no-matches" hidden>No Steam games had positive similarity for this profile.</p>
+    </section>
+    <section id="pricing" hidden>
+      <p>Observed USD list prices are a proxy for launch prices. Games may have changed price since release.</p><h2>Where your price sits</h2><p id="price-summary"></p>
+      <div id="price-chart" hidden>
+        <div class="price-track" aria-hidden="true"><span id="price-range"></span><i id="price-median"></i><b id="price-marker"></b></div>
+        <div class="axis" aria-hidden="true"><span>$0</span><span id="price-max"></span></div>
+        <p class="legend"><span>■ Middle half of prices</span><span>│ Median</span><span>◆ Your price</span></p>
+      </div>
+      <label class="price-input">Try another price (USD)<input id="try-price" type="number" min="0" max="10000" step=".01"></label>
+      <p id="price-position" role="status"></p>
+    </section>
+    <section id="reception" hidden>
+      <h2>Predicted reception</h2><p id="prediction"></p>
+      <ul id="scores" class="chart"></ul>
+      <p class="muted">The logistic regression model uses selected Steam genres and categories. Strong means at least 80% positive reviews among historical games with ten or more reviews. Later-release macro F1 was 0.55.</p>
+    </section>
+    <section id="recommendations" hidden><h2>What to look at next</h2><ul id="next-steps"></ul></section>
+    <button id="next" type="button" class="primary"></button>
+  </div>
+  <footer>Steam Dataset 2025 · August–September snapshot · Assessments run in your browser.</footer>
+</main>
+</body>
+</html>

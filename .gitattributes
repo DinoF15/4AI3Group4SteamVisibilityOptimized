@@ -1,0 +1,2 @@
+data/raw/*.json.gz -text
+data/processed/*.csv -text whitespace=cr-at-eol

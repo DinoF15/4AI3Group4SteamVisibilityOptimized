@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/vintagedon/steam-dataset-2025",
+  "source_commit": "4a8b5703ca837ba8023621f8018d9fdf18598373",
+  "restored_at_utc": "2026-11-14T19:13:46.857017+00:00",
+  "files": [
+    {
+      "file": "steam_2025_5k-dataset-games_20250831.json",
+      "url": "https://media.githubusercontent.com/media/vintagedon/steam-dataset-2025/4a8b5703ca837ba8023621f8018d9fdf18598373/data/01_raw/steam_2025_5k-dataset-games_20250831.json.gz",
+      "compressed_sha256": "3b46222510ad64b87e8a0c63c92dba8f5788e0b8abdd4a1f3471ca0d7a70f2af",
+      "compressed_bytes": 14089513,
+      "sha256": "cc5c5659f50bbb3e2e07e47a6b49ba060289893eedcfcbbea8a9248b9599fde8",
+      "bytes": 106144477
+    },
+    {
+      "file": "steam_2025_5k-dataset-reviews_20250901.json",
+      "url": "https://media.githubusercontent.com/media/vintagedon/steam-dataset-2025/4a8b5703ca837ba8023621f8018d9fdf18598373/data/01_raw/steam_2025_5k-dataset-reviews_20250901.json.gz",
+      "compressed_sha256": "2be129e154505381c77800ca96ea11f09b8db96ddbd2db935c8421cbb4c35a8c",
+      "compressed_bytes": 11202479,
+      "sha256": "1cc735748b56cf0ed617c289f535ad606b73e47d4631a8099d4f0cc01965bdd8",
+      "bytes": 53584150
+    }
+  ]
+}

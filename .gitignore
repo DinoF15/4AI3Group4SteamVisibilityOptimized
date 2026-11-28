@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data (track selected source archives and notebook exports)
+data/**
+!data/**/
+!data/README.md
+!data/SOURCE_LICENSE.txt
+!data/raw/steam_2025_5k-dataset-games_20250831.json.gz
+!data/raw/steam_2025_5k-dataset-reviews_20250901.json.gz
+!data/raw/source_manifest.json
+!data/processed/steam_games_combined.csv
+!data/processed/steam_games_pricing_clean.csv
+!data/processed/processing_manifest.json
+
+# Models / checkpoints
+models/**
+*.h5
+*.keras
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Experiment tracking
+runs/
+logs/
+wandb/
+mlruns/
+lightning_logs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Locally supplied course material
+newcontext/ProjectGuideLine_4AI3-1.pdf
+
+# Local AI prompts and planning notes
+/dinooptimize_prompt.md
+/docs/genai-optimization-suggestions.md
