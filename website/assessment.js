@@ -33,6 +33,10 @@ function createAssessment(model) {
   };
 }
 
+// AI IMPROVEMENT: Client-side model inference
+// What: Implements trained predictions in the browser.
+// How: Adds makePredictor(state) to reconstruct the exported vocabulary and normalize TF-IDF features. Computes weighted feature sums with the exported coefficients and intercept.
+// Why: Browser inference must reproduce the trained model's feature representation.
 function makePredictor(state) {
   const vocabulary = new Map(state.terms.map((word, i) => [word, i]));
   return (description, genres, categories) => {
