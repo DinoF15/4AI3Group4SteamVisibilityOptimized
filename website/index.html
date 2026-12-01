@@ -49,6 +49,10 @@
     <section id="overview">
       <h2>At a glance</h2>
       <dl class="metrics"><div><dt>Comparable games</dt><dd id="match-count"></dd></div><div><dt>Median base price</dt><dd id="median-price"></dd></div><div><dt>Reception category</dt><dd id="reception-label"></dd></div></dl>
+      <!-- AI IMPROVEMENT: Launch-price assessment
+           What: Reorients the assessment around planned launch pricing.
+           How: Updates the heading to What should your game cost? and introduces a launch-pricing objective. Adds benchmark and estimate paragraph elements for the catalog median and regression estimate.
+           Why: Multiple pricing references provide more context than one prediction. -->
       <p id=benchmark></p><p id=estimate></p><h3>Your concept</h3><p id="brief"></p><p id="profile" class="muted"></p>
     </section>
     <section id="comparables" hidden>
@@ -56,6 +60,10 @@
       <ol id="matches" class="chart"></ol><p id="no-matches" hidden>No Steam games had positive similarity for this profile.</p>
     </section>
     <section id="pricing" hidden>
+      <!-- AI IMPROVEMENT: Pricing limitation disclosure
+           What: Clarifies the pricing dataset limitation.
+           How: Adds a paragraph identifying observed USD list prices as a proxy for launch prices. States that games may have changed price since release.
+           Why: Snapshot prices are not verified historical launch prices. -->
       <p>Observed USD list prices are a proxy for launch prices. Games may have changed price since release.</p><h2>Where your price sits</h2><p id="price-summary"></p>
       <div id="price-chart" hidden>
         <div class="price-track" aria-hidden="true"><span id="price-range"></span><i id="price-median"></i><b id="price-marker"></b></div>
