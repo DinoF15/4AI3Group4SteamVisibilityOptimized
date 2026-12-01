@@ -125,6 +125,15 @@ async function start() {
   if (!response.ok) throw new Error("Model download failed");
   const model = await response.json();
   const retrieve = createAssessment(model);
+  // AI OPTIMIZED SOLUTION: [DIRECT IMPROVEMENT] Show launch estimates and errors
+  // What: Add the concept price and catalog benchmark to the existing assessment.
+  // How: Extended start() to load launch.json alongside model.json and build
+  //      predictors from the exported launch models.
+  //      The assessment now displays the concept price, catalog median, and
+  //      both methods' held-out dollar errors.
+  // Why: Developers can judge the estimate against a simpler benchmark and see
+  //      how far each method typically missed on later releases.
+
   const launchResponse = await fetch("launch.json");
   if (!launchResponse.ok) throw new Error("Launch model download failed");
   const launch = await launchResponse.json();

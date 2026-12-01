@@ -21,6 +21,15 @@ with gzip.open(next((ROOT / "data/raw").glob("*games*.gz")), "rt", encoding="utf
     for record in json.load(stream)["games"]:
         details = ((record.get("app_details") or {}).get("data") or {})
         descriptions[int(record["appid"])] = next((details[k] for k in ("short_description", "about_the_game", "detailed_description") if details.get(k)), "")
+# AI OPTIMIZED SOLUTION: [ENHANCEMENT] Estimate list price from a game concept
+# What: Give developers a price estimate using information available before launch.
+# How: The new pipeline uses initial_price as its target and keeps released,
+#      paid games with valid positive USD prices.
+#      It builds inputs from descriptions, genres, and categories in place of
+#      the older pricing model's review and playtime features.
+# Why: Developers can supply those inputs before release, and the observed
+#      list price gives the model a measurable proxy for launch price.
+
 # AI IMPROVEMENT: Pre-launch feature selection
 # What: Uses pre-launch information instead of engagement predictors.
 # How: Builds description from raw Steam metadata and parses genres_clean and categories_clean. The features() function uses these inputs rather than reviews or playtime.
@@ -37,12 +46,29 @@ released = frame[(frame.type == "game") & ~frame.coming_soon]
 paid = released[(~released.is_free) & (released.currency == "USD") & (~released.price_missing) & (released.initial_price > 0)]
 rated = released[released.total_reviews >= 10].copy()
 rated["strong"] = (rated.total_positive / rated.total_reviews >= .8).astype(int)
+# AI OPTIMIZED SOLUTION: [ENHANCEMENT] Audit Steam IDs and missing metadata
+# What: Check for duplicate game IDs and gaps in the input data.
+# How: Added verify_integrity=True when setting AppID as the dataframe index.
+#      The script counts empty descriptions, genres, and categories, along with
+#      missing review counts, and saves the totals in the evaluation report.
+# Why: The suspected issue was incomplete IDs. The audit found 5,000 unique IDs
+#      and identified gaps in descriptions, genres, and categories.
+
 # AI IMPROVEMENT: Dataset quality assessment
 # What: Audits missing metadata.
 # How: Uses set_index with verify_integrity=True and index.nunique() to verify 5000 unique AppIDs. Counts 229 empty descriptions, 230 empty genre lists and 249 empty category lists.
 # Why: Missing metadata can reduce prediction reliability.
 report = {"audit": {"rows": len(frame), "unique_appids": frame.index.nunique(), "empty_descriptions": int(frame.description.eq("").sum()), "empty_genres": int((frame.genres_clean.map(len)==0).sum()), "empty_categories": int((frame.categories_clean.map(len)==0).sum()), "missing_review_counts": int(frame.total_reviews.isna().sum())}}
 bundle = {}
+
+# AI OPTIMIZED SOLUTION: [ENHANCEMENT] Benchmark pricing on later releases
+# What: Test whether the concept model beats simple pricing benchmarks.
+# How: Added release-date splits and tested Ridge regression with alpha values
+#      of 1, 10, and 100 using text, tags, and both together.
+#      The evaluation compares the selected model with the training-catalog
+#      median and the median price of up to five earlier comparable games.
+# Why: On the same 597 later releases, mean absolute error was $5.81 for the
+#      catalog median, $6.17 for Ridge, and $7.07 for comparable games.
 
 # AI IMPROVEMENT: Chronological data splitting
 # What: Introduces time-based partitioning.
@@ -88,6 +114,14 @@ for task, rows in (("price",paid), ("reception",rated)):
     # Why: Regularization penalizes large coefficients to reduce overfitting.
     def estimator(param):
         return Ridge(alpha=param, solver="lsqr") if task == "price" else LogisticRegression(C=param, max_iter=1000)
+    # AI OPTIMIZED SOLUTION: [ENHANCEMENT] Test descriptions for reception prediction
+    # What: Check whether game descriptions improve reception classification.
+    # How: Added a logistic-regression search over C values of 0.1, 1, and 10.
+    #      The search compares description TF-IDF, genre and category indicators,
+    #      and their combination using validation macro F1.
+    # Why: Genre and category indicators alone with C=1 scored best, giving the
+    #      team evidence for keeping the simpler feature set.
+
     # AI IMPROVEMENT: Logistic regression optimization
     # What: Introduces systematic reception hyperparameter selection.
     # How: Uses LogisticRegression(C=param, max_iter=1000) with C values .1, 1 and 10. Evaluates nine feature/parameter combinations by minimizing negative macro F1.
@@ -138,6 +172,14 @@ for task, rows in (("price",paid), ("reception",rated)):
             if len(prices): errors.append(abs(row.initial_price-prices.median()))
         stats.update(comparable_mae=float(np.mean(errors)),comparable_coverage=len(errors))
     else:
+        # AI OPTIMIZED SOLUTION: [ENHANCEMENT] Report reception results by review count
+        # What: Show how well the model identifies each reception class.
+        # How: Added per-class recall and macro F1 for games in the later-release test set.
+        #      The evaluation calculates both metrics separately for games with 10–49
+        #      reviews and games with 50 or more reviews.
+        # Why: A single score hides the gap between classes. The model identified
+        #      69.7% of Strong games and 39.4% of Other games overall.
+
         # AI IMPROVEMENT: Review-volume segmentation
         # What: Separates reception evaluation by review volume.
         # How: Creates masks for 10-49 and 50+ reviews within the eligible dataset. Calculates sample counts, macro F1 and per-class recall for each group.
