@@ -132,8 +132,16 @@ async function start() {
   const predictReception = makePredictor(launch.reception);
   function assess(...inputs) {
     const result = retrieve(...inputs);
+    // AI IMPROVEMENT: Reception probability calculation
+    // What: Integrates the selected reception classifier.
+    // How: Initializes predictReception with makePredictor(launch.reception). Applies 1 / (1 + Math.exp(-predictReception(...inputs))) to convert logits into probabilities.
+    // Why: The website should use the validation-selected model.
     result.strong = 1 / (1 + Math.exp(-predictReception(...inputs)));
     const price = Math.max(0, predictPrice(...inputs));
+    // AI IMPROVEMENT: Pricing benchmark integration
+    // What: Displays statistical and regression estimates.
+    // How: Loads launch.json and initializes predictPrice with makePredictor(launch.price). Displays the catalog median, nonnegative prediction and held-out MAEs of $5.81 and $6.17 respectively.
+    // Why: Developers should understand the relative reliability of pricing methods.
     element("benchmark").textContent = "Catalog median " + money(launch.catalogMedian) +
       ". Your planned price is " + money(element("price").valueAsNumber) + ".";
     element("estimate").textContent = "Concept estimate " + money(price) +
